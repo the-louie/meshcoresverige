@@ -8,3 +8,10 @@ site    = ""
 checked = 2026-11-16
 
 # Groups: surveyed 2026-11-18 from meshat.se Regionala sidor, the groups' own sites, ham club sites, the Sweden Mesh Discord invite page, Facebook group titles, GitHub, web search and MeshMapper scope names; no active MeshCore group found.
+
+# MeshCore Halland: found in the monthly search 2026-11-29. Started in Halmstad, covering Kungsbacka/Varberg to
+# Hallandsåsen and Laholm, east to Hylte (SweClockers, 2026-04-18). No site of its own: it chats in #halland on the
+# Sweden Mesh Discord, so the link is the Discord invite the site uses elsewhere.
+[[groups]]
+  name = "MeshCore Halland"
+  url  = "https://discord.gg/gchSzHkPGG"
