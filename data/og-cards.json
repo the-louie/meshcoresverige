@@ -4,9 +4,9 @@
   "counties": { "sv": "län", "en": "counties" },
   "sections": {
     "/guider/": "Guide", "/guider/snabbstart-": "Snabbstart", "/guider/skaffa-hardvara/": "Hårdvara", "/felsokning/": "Felsökning", "/fragor/": "Frågor",
-    "/nytt/": "Nytt i MeshCore", "/wizard/": "Verktyg",
+    "/nytt/": "Nytt i MeshCore", "/wizard/": "Wizard", "/verktyg/": "Verktyg",
     "/en/guides/": "Guide", "/en/guides/quickstart-": "Quick start", "/en/guides/get-hardware/": "Hardware", "/en/troubleshooting/": "Troubleshooting", "/en/faq/": "Questions",
-    "/en/news/": "New in MeshCore", "/en/wizard/": "Tool"
+    "/en/news/": "New in MeshCore", "/en/wizard/": "Wizard", "/en/tools/": "Tool"
   },
   "rules": [
     { "match": "^/[^/]+/$", "county": "home", "line": "Se länets repeatrar live på kartan. Region {scope}, testkanal och guider för att komma igång." },
@@ -56,7 +56,7 @@
     "/nytt/mqtt-observer-1-18/": { "line": "Observer-firmwaren bygger nu på MeshCore 1.18, med sex brokerplatser och uppdatering över wifi." },
     "/om/": { "line": "Vem som sköter sidan, varför den finns och hur du bidrar med uppgifter om ditt län." },
     "/press/": { "line": "Reportage om MeshCore och egna radionät i Sverige: tv, lokaltidningar och radio." },
-    "/wizard/solcell/metod/": { "line": "Modell, antaganden, data och kända svagheter bakom solcellskalkylatorn." },
+    "/verktyg/solcell/metod/": { "line": "Modell, antaganden, data och kända svagheter bakom solcellskalkylatorn." },
 
     "/en/about/": { "line": "Who runs the site, why it exists and how to contribute details about your county." },
     "/en/card/": { "line": "Print your county's radio values, channels and five steps to a first message. For when the power is out." },
@@ -96,6 +96,6 @@
     "/en/troubleshooting/no-port/": { "line": "Empty list when you go to flash? The cable, the browser, flashing mode or the driver." },
     "/en/troubleshooting/old-version-after-flashing/": { "line": "Flashing went fine but the version is the same. Two causes, and how to fix them." },
     "/en/troubleshooting/wrong-coding-rate/": { "line": "The settings look right, but the repeater only hears its closest neighbours." },
-    "/en/wizard/solcell/method/": { "line": "The model, assumptions, data and known weaknesses behind the solar calculator." }
+    "/en/tools/solar/method/": { "line": "The model, assumptions, data and known weaknesses behind the solar calculator." }
   }
 }

@@ -81,9 +81,13 @@ enableRobotsTXT = true
   pageRef = "/guider"
   weight = 10
 [[menus.main]]
-  name = "Steg för steg"
+  name = "Wizard"
   pageRef = "/wizard"
   weight = 15
+[[menus.main]]
+  name = "Verktyg"
+  pageRef = "/verktyg"
+  weight = 16
 [[menus.main]]
   name = "Felsökning"
   pageRef = "/felsokning"
@@ -129,9 +133,13 @@ enableRobotsTXT = true
     pageRef = "/guider"
     weight = 10
   [[languages.en.menus.main]]
-    name = "Step by step"
+    name = "Wizards"
     pageRef = "/wizard"
     weight = 15
+  [[languages.en.menus.main]]
+    name = "Tools"
+    pageRef = "/verktyg"
+    weight = 16
   [[languages.en.menus.main]]
     name = "Troubleshooting"
     pageRef = "/felsokning"
