@@ -7,3 +7,5 @@ node_modules/
 data/new_repeaters.json
 static/data/first-seen.json
 static/og/s/
+# Written by scripts/node-rules.mjs at build time (B-381, W-40), never committed.
+static/data/node-rules.json

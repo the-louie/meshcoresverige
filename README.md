@@ -52,6 +52,12 @@ next run reads back from the live site, so only new keys are looked up). Both ar
 committed. A key the seed's list shows was heard before the window is settled without a call; the rest
 are asked of our Beacon once each, and of the seed (another operator's server) at most 40 calls a run.
 
+`scripts/node-rules.mjs` writes `static/data/node-rules.json` (B-381, W-40): what a repeater in each
+county is expected to be set to (radio, path hash mode, regions, home and default region, flood limit,
+Observer map code, name prefix) and which differences are faults and which advice, from `data/lan/*.toml`,
+meshcore-se-regioner and the Hugo config. Published at `/data/node-rules.json`, open to other origins
+(mccontrol reads it). Build output, never committed; its format is described at the top of the script.
+
 After a production deploy, `scripts/indexnow.mjs` sends the URLs that are new or whose `<lastmod>`
 changed (the live sitemap before the deploy against the new one) to IndexNow; the key is
 `static/<key>.txt`.

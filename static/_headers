@@ -25,3 +25,6 @@
 /data/*
   X-Robots-Tag: noindex
   Cache-Control: no-cache
+# The node rule set (W-40): read by mccontrol (another origin) as well as by the site.
+/data/node-rules.json
+  Access-Control-Allow-Origin: *

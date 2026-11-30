@@ -44,6 +44,11 @@ jobs:
       # site. Throttled against Beacon's rate limit; a failure leaves the page saying the list is missing.
       - name: New repeaters
         run: node scripts/new-repeaters.mjs
+      # The node rule set (B-381, W-40): /data/node-rules.json, what a repeater in each county is expected to
+      # be set to, for mccontrol's "Verify settings" and the site's validator. From the county files, the
+      # region list and the Hugo config; a failure stops the build rather than publish a wrong rule set.
+      - name: Node rule set
+        run: node scripts/node-rules.mjs
       # What the live sitemap says before this deploy, for IndexNow after it (SEO-SV-29).
       - name: Live sitemap before the deploy
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
