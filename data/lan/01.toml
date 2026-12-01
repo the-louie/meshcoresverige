@@ -8,11 +8,7 @@ site    = ""
 checked = 2026-11-16
 community = { name = "STHLM-MESH", url = "https://sthlm-mesh.se/" }   # the county's community site, a button beside "Se kartan" (B-306)
 
-# Groups: surveyed 2026-11-18 from meshat.se Regionala sidor, the groups' own sites, ham club sites, the Sweden Mesh Discord invite page, Facebook group titles, GitHub, web search and MeshMapper scope names; 2 active MeshCore group(s) found.
+# Groups: surveyed 2026-11-18 from meshat.se Regionala sidor, the groups' own sites, ham club sites, the Sweden Mesh Discord invite page, Facebook group titles, GitHub, web search and MeshMapper scope names; 2 active MeshCore group(s) found. MESH-Roslagen removed 2026-12-01 (operator: a group is listed only if its pages mention MeshCore; none of its 6 pages does).
 [[groups]]
   name = "STHLM-MESH"
   url  = "https://sthlm-mesh.se/"
-
-[[groups]]
-  name = "MESH-Roslagen"
-  url  = "https://mesh-roslagen.se/"
