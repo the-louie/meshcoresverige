@@ -69,6 +69,16 @@ enableRobotsTXT = true
   footer = "Forumet på meshat.se (MeshCore)"
   url = "https://forum.meshat.se/c/meshcore/6"
 
+# Footer, under "MeshCore Sverige" (operator 2026-12-14).
+[[params.credits]]
+  name = "The Louie"
+  url = "https://louie.se/"
+[[params.credits]]
+  name = "ZombieFredrik"
+[[params.credits]]
+  name = "Jesper"
+  url = "https://meshat.se/"
+
 [params.contributors]
   repos = ["sweden-mesh/meshcore-regional-template", "the-louie/meshcoresverige"]
 
