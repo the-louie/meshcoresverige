@@ -19,6 +19,12 @@ community = { name = "JKPG-Mesh", url = "https://jkpg-mesh.se/" }   # the county
   name = "JKPG-Mesh"
   url  = "https://jkpg-mesh.se/"
 
+# Meshcore Småland: reported by the operator 2026-12-15, a Facebook group for the three Småland counties
+# (Jönköping, Kronoberg, Kalmar).
+[[groups]]
+  name = "Meshcore Småland"
+  url  = "https://www.facebook.com/groups/3957255571089638/"
+
 # Places where the county wants a new repeater (operator 2026-11-15 on the county's earlier site; carried
 # over 2026-11-23, B-382): circles on the map, listed in the node host wizard.
 [[wanted]]

@@ -8,3 +8,8 @@ site    = ""
 checked = 2026-11-16
 
 # Groups: surveyed 2026-11-18 from meshat.se Regionala sidor, the groups' own sites, ham club sites, the Sweden Mesh Discord invite page, Facebook group titles, GitHub, web search and MeshMapper scope names; no active MeshCore group found.
+# Meshcore Småland: reported by the operator 2026-12-15, a Facebook group for the three Småland counties
+# (Jönköping, Kronoberg, Kalmar).
+[[groups]]
+  name = "Meshcore Småland"
+  url  = "https://www.facebook.com/groups/3957255571089638/"

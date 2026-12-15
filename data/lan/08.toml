@@ -39,6 +39,12 @@ naming  = { format = "SE-{kommunförkortning}-{beskrivning}", example = "SE-KAM-
   name = "Kalmar-Mesh"
   url  = "https://kalmar-mesh.se/"
 
+# Meshcore Småland: reported by the operator 2026-12-15, a Facebook group for the three Småland counties
+# (Jönköping, Kronoberg, Kalmar).
+[[groups]]
+  name = "Meshcore Småland"
+  url  = "https://www.facebook.com/groups/3957255571089638/"
+
 [[groups]]
   name = "Ölands Radioamatörer SK7RN"
   short = "SK7RN"   # the button's text on the county's front page (operator 2026-11-25)
