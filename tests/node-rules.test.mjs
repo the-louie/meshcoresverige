@@ -83,3 +83,19 @@ test("the script writes the file the site publishes", () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+
+test("the config check's additions: TX power, the advert interval and remote control (CFG-1)", () => {
+  const r = build();
+  assert.equal(r.national.tx_power_max, 22);
+  assert.deepEqual(r.national.amplified_boards, { "Heltec V4": 16 });
+  assert.equal(r.national.flood_advert_interval, 47);
+  assert.deepEqual(r.national.flood_advert_interval_range, [3, 168]);
+  assert.deepEqual(r.checks.tx_power, { above: "fault", amplified: "advice" });
+  assert.deepEqual(r.checks.flood_advert_interval, { differs: "advice", outside: "fault" });
+  assert.deepEqual(r.checks.remote_control, { no_key: "advice" });
+  // What the tools already read stays as it was (Stafett and mccontrol parse format 1).
+  assert.equal(r.format, 1);
+  assert.equal(r.checks.radio.differs, "fault");
+  assert.equal(r.national.flood_max_unscoped, 16);
+});

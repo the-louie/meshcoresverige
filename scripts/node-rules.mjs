@@ -14,7 +14,11 @@
 // The format (`format: 1`), for anyone reading it:
 //   national     what every county shares: radio { preset, freq, bw, sf, cr }, path_hash_mode (2 = 3 bytes
 //                per hop), regions (the allowed regions besides the county's own; "*" is traffic with no
-//                region), default_region, flood_max_unscoped
+//                region), default_region, flood_max_unscoped, tx_power_max (dBm set with `set tx`; most boards
+//                give at most 22 and stay inside 500 mW ERP with a common antenna), amplified_boards (boards
+//                whose amplifier sends more than `set tx` says, with the `set tx` that stays inside the limit
+//                with a 3 dBi antenna), flood_advert_interval (hours, the firmware default and the guides'
+//                recommendation) and flood_advert_interval_range (what the firmware accepts)
 //   counties     by SCB code: name, short, scope (the county's region, also its home region), scope_status
 //                (lokalt | uppmatt | forslag), iata (the Observer's map code), home_regions (the county's
 //                scope and its local regions: a home region outside them is a fault), municipality_prefix
@@ -42,6 +46,13 @@ export const NATIONAL = Object.freeze({
   regions: ["*", "eu", "europe", "se"],
   default_region: "se",
   flood_max_unscoped: 16,
+  // content/guider/radioinstallningar.md, bygg-en-repeater.md: 22 dBm at most; a Heltec V4 at `set tx 22` measured
+  // about 28 dBm, so 16 there (config check, CFG-1, 2026-12-20).
+  tx_power_max: 22,
+  amplified_boards: { "Heltec V4": 16 },
+  // content/guider/etikett.md and repeater.md: every 47 hours is the default and the recommendation; 3-168 accepted.
+  flood_advert_interval: 47,
+  flood_advert_interval_range: [3, 168],
 });
 
 export const CHECKS = Object.freeze({
@@ -53,6 +64,12 @@ export const CHECKS = Object.freeze({
   default_region: { differs: "advice" },
   flood_max_unscoped: { differs: "advice" },
   name: { pattern: "advice" },
+  // Config check, CFG-1 (2026-12-20): above the national maximum is a fault, as the limit is the law's; a board
+  // with an amplifier above its own value is advice, because the antenna decides and the check cannot see it.
+  tx_power: { above: "fault", amplified: "advice" },
+  flood_advert_interval: { differs: "advice", outside: "fault" },
+  // A lou build with remote control on and no owner key: nobody can use it.
+  remote_control: { no_key: "advice" },
 });
 
 export const NEVER_CHECKED = Object.freeze(["passwords", "key", "position", "wifi", "broker"]);
