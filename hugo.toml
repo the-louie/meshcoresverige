@@ -99,7 +99,7 @@ enableRobotsTXT = true
   pageRef = "/felsokning"
   weight = 17
 [[menus.main]]
-  name = "Frågor"
+  name = "Frågor och svar"
   pageRef = "/fragor"
   weight = 18
 [[menus.main]]

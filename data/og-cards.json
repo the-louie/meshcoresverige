@@ -3,7 +3,7 @@
   "home": { "sv": "Sverige", "en": "Sweden" },
   "counties": { "sv": "län", "en": "counties" },
   "sections": {
-    "/guider/": "Guide", "/guider/snabbstart-": "Snabbstart", "/guider/skaffa-hardvara/": "Hårdvara", "/felsokning/": "Felsökning", "/fragor/": "Frågor",
+    "/guider/": "Guide", "/guider/snabbstart-": "Snabbstart", "/guider/skaffa-hardvara/": "Hårdvara", "/felsokning/": "Felsökning", "/fragor/": "Frågor och svar",
     "/nytt/": "Nytt i MeshCore", "/wizard/": "Wizard",
     "/en/guides/": "Guide", "/en/guides/quickstart-": "Quick start", "/en/guides/get-hardware/": "Hardware", "/en/troubleshooting/": "Troubleshooting", "/en/faq/": "Questions",
     "/en/news/": "New in MeshCore", "/en/wizard/": "Wizard"
