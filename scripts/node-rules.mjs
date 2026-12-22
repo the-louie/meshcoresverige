@@ -20,7 +20,9 @@
 //                with a 3 dBi antenna), flood_advert_interval (hours, the firmware default and the guides'
 //                recommendation) and flood_advert_interval_range (what the firmware accepts), loop_detect (`set loop.detect`: off, minimal,
 //                moderate or strict), rx_gain (`set radio.rxgain`: on or off) and rx_gain_off_boards (boards, as `board`
-//                names them or their variants, where off is the guideline)
+//                names them or their variants, where off is the guideline), observer_presets (the Observer MQTT presets
+//                that are this site's own: the map's, params.observer.preset, and the command plane's `mccontrol`; a
+//                slot on any other preset but none and custom reports to an outside service)
 //   counties     by SCB code: name, short, scope (the county's region, also its home region), scope_status
 //                (lokalt | uppmatt | forslag), iata (the Observer's map code), home_regions (the county's
 //                scope and its local regions: a home region outside them is a fault), municipality_prefix
@@ -64,6 +66,10 @@ export const NATIONAL = Object.freeze({
   rx_gain_off_boards: ["Station G2", "Station G3"],
 });
 
+// CONTENT-SV-39: the command plane's preset in lou builds (MqttControlLogic.h MQTTCTRL_PLANE_PRESET); the map's comes
+// from the config. A new Observer install points slot 1 at analyzer-us and slot 2 at analyzer-eu (MQTTDefaults.h).
+export const COMMAND_PRESET = "mccontrol";
+
 export const CHECKS = Object.freeze({
   radio: { differs: "fault" },
   path_hash_mode: { "0": "fault", "1": "advice" },
@@ -79,6 +85,8 @@ export const CHECKS = Object.freeze({
   flood_advert_interval: { differs: "advice", outside: "fault" },
   loop_detect: { differs: "advice" },
   rx_gain: { differs: "advice" },
+  // CONTENT-SV-39: an Observer slot on an outside service is the owner's choice, so advice, never mended.
+  mqtt_slots: { outside: "advice" },
   // A lou build with remote control on and no owner key: nobody can use it.
   remote_control: { no_key: "advice" },
 });
@@ -110,7 +118,7 @@ export function namingPrefix(format) {
   return head.length >= 4 ? head.toUpperCase() : null;
 }
 
-export function buildRules({ counties, regioner, radio, iatas, generated = new Date().toISOString() }) {
+export function buildRules({ counties, regioner, radio, iatas, observerPreset, generated = new Date().toISOString() }) {
   if (!radio || !["freq", "bw", "sf", "cr"].every((k) => Number.isFinite(radio[k]))) throw new Error("no params.radio (freq, bw, sf, cr) in the config");
   const out = {};
   for (const c of [...counties].sort((a, b) => a.scb.localeCompare(b.scb))) {
@@ -138,7 +146,8 @@ export function buildRules({ counties, regioner, radio, iatas, generated = new D
     format: FORMAT,
     generated,
     source: SOURCE,
-    national: { radio: { preset: radio.preset || "", freq: radio.freq, bw: radio.bw, sf: radio.sf, cr: radio.cr }, ...NATIONAL },
+    national: { radio: { preset: radio.preset || "", freq: radio.freq, bw: radio.bw, sf: radio.sf, cr: radio.cr }, ...NATIONAL,
+      observer_presets: [...new Set([observerPreset, COMMAND_PRESET].filter(Boolean).map((p) => String(p).toLowerCase()))] },
     checks: CHECKS,
     never_checked: NEVER_CHECKED,
     counties: out,
@@ -181,6 +190,7 @@ async function main(argv) {
     regioner: readRegioner(await regionerCsv(opt("--regioner"))),
     radio: config.params?.radio,
     iatas: config.params?.observer?.iatas,
+    observerPreset: config.params?.observer?.preset,
   });
   const out = opt("--out") || join(ROOT, "static", "data", "node-rules.json");
   mkdirSync(dirname(out), { recursive: true });

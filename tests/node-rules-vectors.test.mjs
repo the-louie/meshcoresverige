@@ -9,15 +9,17 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { CHECKS, FORMAT, NATIONAL, NEVER_CHECKED } from "../scripts/node-rules.mjs";
+import { CHECKS, COMMAND_PRESET, FORMAT, NATIONAL, NEVER_CHECKED } from "../scripts/node-rules.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const V = JSON.parse(readFileSync(join(ROOT, "tests", "data", "node-rules-vectors.json"), "utf8"));
 
 test("the vectors' rule set is the one node-rules.mjs publishes", () => {
   assert.equal(V.rules.format, FORMAT);
-  const { radio, ...national } = V.rules.national;
+  const { radio, observer_presets: presets, ...national } = V.rules.national;
   assert.deepEqual(national, { ...NATIONAL });
+  // CONTENT-SV-39: the map's preset (the template's params.observer.preset) and the command plane's.
+  assert.deepEqual(presets, ["meshat.se", COMMAND_PRESET]);
   assert.deepEqual(V.rules.checks, CHECKS);
   assert.deepEqual(V.rules.never_checked, NEVER_CHECKED);
   assert.ok(["freq", "bw", "sf", "cr"].every((k) => Number.isFinite(radio[k])));

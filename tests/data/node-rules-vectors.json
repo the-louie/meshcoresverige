@@ -16,7 +16,8 @@
    "flood_advert_interval_range": [3, 168],
    "loop_detect": "moderate",
    "rx_gain": "on",
-   "rx_gain_off_boards": ["Station G2", "Station G3"]
+   "rx_gain_off_boards": ["Station G2", "Station G3"],
+   "observer_presets": ["meshat.se", "mccontrol"]
   },
   "checks": {
    "radio": { "differs": "fault" },
@@ -31,6 +32,7 @@
    "flood_advert_interval": { "differs": "advice", "outside": "fault" },
    "loop_detect": { "differs": "advice" },
    "rx_gain": { "differs": "advice" },
+   "mqtt_slots": { "outside": "advice" },
    "remote_control": { "no_key": "advice" }
   },
   "never_checked": ["passwords", "key", "position", "wifi", "broker"],
@@ -42,7 +44,7 @@
  "cases": [
   {
    "name": "a repeater that follows every guideline",
-   "settings": { "radio": { "freq": 869.618, "bw": 62.5, "sf": 8, "cr": 8 }, "pathHashMode": 2, "defaultRegion": "se", "floodMaxUnscoped": 16, "homeRegion": "se-jkp", "allowedRegions": ["*", "eu", "europe", "se", "se-jkp"], "name": "SE-JKP-Torpa", "observerIata": "JKG", "txPower": 22, "board": "Heltec V3", "floodAdvertInterval": 47, "loopDetect": "moderate", "rxGain": "on", "remoteControl": { "on": true, "key": true } },
+   "settings": { "radio": { "freq": 869.618, "bw": 62.5, "sf": 8, "cr": 8 }, "pathHashMode": 2, "defaultRegion": "se", "floodMaxUnscoped": 16, "homeRegion": "se-jkp", "allowedRegions": ["*", "eu", "europe", "se", "se-jkp"], "name": "SE-JKP-Torpa", "observerIata": "JKG", "txPower": 22, "board": "Heltec V3", "floodAdvertInterval": 47, "loopDetect": "moderate", "rxGain": "on", "remoteControl": { "on": true, "key": true }, "mqttSlots": ["meshat.se", "none", "mccontrol", "none", "none", "none"] },
    "findings": [
     { "setting": "home_region", "expected": "se-jkp" },
     { "setting": "regions", "expected": "* eu europe se se-jkp" },
@@ -56,6 +58,7 @@
     { "setting": "flood_advert_interval", "fix": ["set flood.advert.interval 47"], "expected": "47" },
     { "setting": "loop_detect", "fix": ["set loop.detect moderate"], "expected": "moderate" },
     { "setting": "rx_gain", "fix": ["set radio.rxgain on"], "expected": "on" },
+    { "setting": "mqtt_slots" },
     { "setting": "remote_control" }
    ]
   },
@@ -221,6 +224,21 @@
    "name": "receive gain off on a Station G3 follows the guideline",
    "settings": { "rxGain": "off", "board": "Station G3 ESP32" },
    "findings": [ { "setting": "rx_gain", "fix": ["set radio.rxgain off"], "expected": "off" } ]
+  },
+  {
+   "name": "a new Observer: slots 1 and 2 report to LetsMesh, advice with no fix",
+   "settings": { "mqttSlots": ["analyzer-us", "analyzer-eu", "none", "none", "none", "none"] },
+   "findings": [ { "setting": "mqtt_slots", "weight": "advice", "extra": ["mqtt1 analyzer-us", "mqtt2 analyzer-eu"] } ]
+  },
+  {
+   "name": "the map in slot 1 and LetsMesh EU left in slot 2: advice for slot 2",
+   "settings": { "mqttSlots": ["meshat.se", "analyzer-eu", "none", "none", "none", "none"] },
+   "findings": [ { "setting": "mqtt_slots", "weight": "advice", "extra": ["mqtt2 analyzer-eu"] } ]
+  },
+  {
+   "name": "custom, none, an unread slot and the presets in any case follow the guideline",
+   "settings": { "mqttSlots": ["Meshat.se", "custom", null, "none", "MCCONTROL", "none"] },
+   "findings": [ { "setting": "mqtt_slots" } ]
   },
   {
    "name": "remote control on with no key: advice, no fix",

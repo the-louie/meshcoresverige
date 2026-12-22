@@ -47,6 +47,13 @@ test("the national values and the verdicts are the guides' and the operator's", 
   assert.ok(["passwords", "key", "position", "wifi", "broker"].every((n) => r.never_checked.includes(n)));
 });
 
+test("CONTENT-SV-39: the site's own Observer presets, the map's from the config and the command plane's", () => {
+  assert.deepEqual(build({ observerPreset: "meshat.se" }).national.observer_presets, ["meshat.se", "mccontrol"]);
+  assert.deepEqual(build({ observerPreset: "MCCONTROL" }).national.observer_presets, ["mccontrol"], "once, in lower case");
+  assert.deepEqual(build().national.observer_presets, ["mccontrol"], "no map preset in the config: the command plane's only");
+  assert.equal(build().checks.mqtt_slots.outside, "advice");
+});
+
 test("a county's own map code and local regions win", () => {
   const counties = readCounties().map((c) => (c.scb === "06" ? { ...c, iata: "abc", regions_extra: [{ scope: "SE0680", note: "Jönköpings kommun" }] } : c));
   const jkp = build({ counties }).counties["06"];
