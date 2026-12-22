@@ -14,7 +14,9 @@
    "amplified_boards": { "Heltec V4": 16 },
    "flood_advert_interval": 47,
    "flood_advert_interval_range": [3, 168],
-   "loop_detect": "moderate"
+   "loop_detect": "moderate",
+   "rx_gain": "on",
+   "rx_gain_off_boards": ["Station G2", "Station G3"]
   },
   "checks": {
    "radio": { "differs": "fault" },
@@ -28,6 +30,7 @@
    "tx_power": { "above": "fault", "amplified": "advice" },
    "flood_advert_interval": { "differs": "advice", "outside": "fault" },
    "loop_detect": { "differs": "advice" },
+   "rx_gain": { "differs": "advice" },
    "remote_control": { "no_key": "advice" }
   },
   "never_checked": ["passwords", "key", "position", "wifi", "broker"],
@@ -39,7 +42,7 @@
  "cases": [
   {
    "name": "a repeater that follows every guideline",
-   "settings": { "radio": { "freq": 869.618, "bw": 62.5, "sf": 8, "cr": 8 }, "pathHashMode": 2, "defaultRegion": "se", "floodMaxUnscoped": 16, "homeRegion": "se-jkp", "allowedRegions": ["*", "eu", "europe", "se", "se-jkp"], "name": "SE-JKP-Torpa", "observerIata": "JKG", "txPower": 22, "board": "Heltec V3", "floodAdvertInterval": 47, "loopDetect": "moderate", "remoteControl": { "on": true, "key": true } },
+   "settings": { "radio": { "freq": 869.618, "bw": 62.5, "sf": 8, "cr": 8 }, "pathHashMode": 2, "defaultRegion": "se", "floodMaxUnscoped": 16, "homeRegion": "se-jkp", "allowedRegions": ["*", "eu", "europe", "se", "se-jkp"], "name": "SE-JKP-Torpa", "observerIata": "JKG", "txPower": 22, "board": "Heltec V3", "floodAdvertInterval": 47, "loopDetect": "moderate", "rxGain": "on", "remoteControl": { "on": true, "key": true } },
    "findings": [
     { "setting": "home_region", "expected": "se-jkp" },
     { "setting": "regions", "expected": "* eu europe se se-jkp" },
@@ -52,6 +55,7 @@
     { "setting": "tx_power", "fix": ["set tx 22"], "expected": "22" },
     { "setting": "flood_advert_interval", "fix": ["set flood.advert.interval 47"], "expected": "47" },
     { "setting": "loop_detect", "fix": ["set loop.detect moderate"], "expected": "moderate" },
+    { "setting": "rx_gain", "fix": ["set radio.rxgain on"], "expected": "on" },
     { "setting": "remote_control" }
    ]
   },
@@ -202,6 +206,21 @@
    "name": "loop detection strict is advice too",
    "settings": { "loopDetect": "strict" },
    "findings": [ { "setting": "loop_detect", "weight": "advice", "fix": ["set loop.detect moderate"], "expected": "moderate" } ]
+  },
+  {
+   "name": "receive gain off is advice, fixed to on",
+   "settings": { "rxGain": "off", "board": "Heltec V3" },
+   "findings": [ { "setting": "rx_gain", "weight": "advice", "fix": ["set radio.rxgain on"], "expected": "on" } ]
+  },
+  {
+   "name": "receive gain on a Station G2 is advice, fixed to off as its maker wants",
+   "settings": { "rxGain": "on", "board": "Station G2" },
+   "findings": [ { "setting": "rx_gain", "weight": "advice", "fix": ["set radio.rxgain off"], "expected": "off" } ]
+  },
+  {
+   "name": "receive gain off on a Station G3 follows the guideline",
+   "settings": { "rxGain": "off", "board": "Station G3 ESP32" },
+   "findings": [ { "setting": "rx_gain", "fix": ["set radio.rxgain off"], "expected": "off" } ]
   },
   {
    "name": "remote control on with no key: advice, no fix",

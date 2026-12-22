@@ -91,6 +91,13 @@ test("loop detection: moderate, other modes advice (CONTENT-SV-36)", () => {
   assert.deepEqual(r.checks.loop_detect, { differs: "advice" });
 });
 
+test("receive gain: on, off on the Station G2 and G3, the other value advice (CONTENT-SV-38)", () => {
+  const r = build();
+  assert.equal(r.national.rx_gain, "on");
+  assert.deepEqual(r.national.rx_gain_off_boards, ["Station G2", "Station G3"]);
+  assert.deepEqual(r.checks.rx_gain, { differs: "advice" });
+});
+
 test("the config check's additions: TX power, the advert interval and remote control (CFG-1)", () => {
   const r = build();
   assert.equal(r.national.tx_power_max, 22);

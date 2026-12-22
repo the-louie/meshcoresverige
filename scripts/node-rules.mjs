@@ -19,7 +19,8 @@
 //                whose amplifier sends more than `set tx` says, with the `set tx` that stays inside the limit
 //                with a 3 dBi antenna), flood_advert_interval (hours, the firmware default and the guides'
 //                recommendation) and flood_advert_interval_range (what the firmware accepts), loop_detect (`set loop.detect`: off, minimal,
-//                moderate or strict)
+//                moderate or strict), rx_gain (`set radio.rxgain`: on or off) and rx_gain_off_boards (boards, as `board`
+//                names them or their variants, where off is the guideline)
 //   counties     by SCB code: name, short, scope (the county's region, also its home region), scope_status
 //                (lokalt | uppmatt | forslag), iata (the Observer's map code), home_regions (the county's
 //                scope and its local regions: a home region outside them is a fault), municipality_prefix
@@ -57,6 +58,10 @@ export const NATIONAL = Object.freeze({
   // content/guider/repeater.md (CONTENT-SV-36): `set loop.detect moderate`, a judgement between strict (drops real
   // 1-byte paths that share an id) and minimal (lets a 1-byte loop run four times). Firmware 1.14 and later.
   loop_detect: "moderate",
+  // content/guider/repeater.md (CONTENT-SV-38): `set radio.rxgain on`, the firmware default on SX126x from 1.14.1, which
+  // 1.14.1 left off after an upgrade without erase. Off on the Station G2 and G3: their build sets SX126X_RX_BOOSTED_GAIN=0.
+  rx_gain: "on",
+  rx_gain_off_boards: ["Station G2", "Station G3"],
 });
 
 export const CHECKS = Object.freeze({
@@ -73,6 +78,7 @@ export const CHECKS = Object.freeze({
   tx_power: { above: "fault", amplified: "advice" },
   flood_advert_interval: { differs: "advice", outside: "fault" },
   loop_detect: { differs: "advice" },
+  rx_gain: { differs: "advice" },
   // A lou build with remote control on and no owner key: nobody can use it.
   remote_control: { no_key: "advice" },
 });
