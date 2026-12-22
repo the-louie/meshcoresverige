@@ -85,6 +85,12 @@ test("the script writes the file the site publishes", () => {
 });
 
 
+test("loop detection: moderate, other modes advice (CONTENT-SV-36)", () => {
+  const r = build();
+  assert.equal(r.national.loop_detect, "moderate");
+  assert.deepEqual(r.checks.loop_detect, { differs: "advice" });
+});
+
 test("the config check's additions: TX power, the advert interval and remote control (CFG-1)", () => {
   const r = build();
   assert.equal(r.national.tx_power_max, 22);

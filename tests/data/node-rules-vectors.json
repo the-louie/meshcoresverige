@@ -13,7 +13,8 @@
    "tx_power_max": 22,
    "amplified_boards": { "Heltec V4": 16 },
    "flood_advert_interval": 47,
-   "flood_advert_interval_range": [3, 168]
+   "flood_advert_interval_range": [3, 168],
+   "loop_detect": "moderate"
   },
   "checks": {
    "radio": { "differs": "fault" },
@@ -26,6 +27,7 @@
    "name": { "pattern": "advice" },
    "tx_power": { "above": "fault", "amplified": "advice" },
    "flood_advert_interval": { "differs": "advice", "outside": "fault" },
+   "loop_detect": { "differs": "advice" },
    "remote_control": { "no_key": "advice" }
   },
   "never_checked": ["passwords", "key", "position", "wifi", "broker"],
@@ -37,7 +39,7 @@
  "cases": [
   {
    "name": "a repeater that follows every guideline",
-   "settings": { "radio": { "freq": 869.618, "bw": 62.5, "sf": 8, "cr": 8 }, "pathHashMode": 2, "defaultRegion": "se", "floodMaxUnscoped": 16, "homeRegion": "se-jkp", "allowedRegions": ["*", "eu", "europe", "se", "se-jkp"], "name": "SE-JKP-Torpa", "observerIata": "JKG", "txPower": 22, "board": "Heltec V3", "floodAdvertInterval": 47, "remoteControl": { "on": true, "key": true } },
+   "settings": { "radio": { "freq": 869.618, "bw": 62.5, "sf": 8, "cr": 8 }, "pathHashMode": 2, "defaultRegion": "se", "floodMaxUnscoped": 16, "homeRegion": "se-jkp", "allowedRegions": ["*", "eu", "europe", "se", "se-jkp"], "name": "SE-JKP-Torpa", "observerIata": "JKG", "txPower": 22, "board": "Heltec V3", "floodAdvertInterval": 47, "loopDetect": "moderate", "remoteControl": { "on": true, "key": true } },
    "findings": [
     { "setting": "home_region", "expected": "se-jkp" },
     { "setting": "regions", "expected": "* eu europe se se-jkp" },
@@ -49,6 +51,7 @@
     { "setting": "radio" },
     { "setting": "tx_power", "fix": ["set tx 22"], "expected": "22" },
     { "setting": "flood_advert_interval", "fix": ["set flood.advert.interval 47"], "expected": "47" },
+    { "setting": "loop_detect", "fix": ["set loop.detect moderate"], "expected": "moderate" },
     { "setting": "remote_control" }
    ]
   },
@@ -189,6 +192,16 @@
    "name": "inside the range but not 47 is advice",
    "settings": { "floodAdvertInterval": 168 },
    "findings": [ { "setting": "flood_advert_interval", "weight": "advice", "fix": ["set flood.advert.interval 47"], "expected": "47" } ]
+  },
+  {
+   "name": "loop detection at the 1.18 default minimal is advice, fixed to moderate",
+   "settings": { "loopDetect": "minimal" },
+   "findings": [ { "setting": "loop_detect", "weight": "advice", "fix": ["set loop.detect moderate"], "expected": "moderate" } ]
+  },
+  {
+   "name": "loop detection strict is advice too",
+   "settings": { "loopDetect": "strict" },
+   "findings": [ { "setting": "loop_detect", "weight": "advice", "fix": ["set loop.detect moderate"], "expected": "moderate" } ]
   },
   {
    "name": "remote control on with no key: advice, no fix",

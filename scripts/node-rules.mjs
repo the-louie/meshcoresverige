@@ -18,7 +18,8 @@
 //                give at most 22 and stay inside 500 mW ERP with a common antenna), amplified_boards (boards
 //                whose amplifier sends more than `set tx` says, with the `set tx` that stays inside the limit
 //                with a 3 dBi antenna), flood_advert_interval (hours, the firmware default and the guides'
-//                recommendation) and flood_advert_interval_range (what the firmware accepts)
+//                recommendation) and flood_advert_interval_range (what the firmware accepts), loop_detect (`set loop.detect`: off, minimal,
+//                moderate or strict)
 //   counties     by SCB code: name, short, scope (the county's region, also its home region), scope_status
 //                (lokalt | uppmatt | forslag), iata (the Observer's map code), home_regions (the county's
 //                scope and its local regions: a home region outside them is a fault), municipality_prefix
@@ -53,6 +54,9 @@ export const NATIONAL = Object.freeze({
   // content/guider/etikett.md and repeater.md: every 47 hours is the default and the recommendation; 3-168 accepted.
   flood_advert_interval: 47,
   flood_advert_interval_range: [3, 168],
+  // content/guider/repeater.md (CONTENT-SV-36): `set loop.detect moderate`, a judgement between strict (drops real
+  // 1-byte paths that share an id) and minimal (lets a 1-byte loop run four times). Firmware 1.14 and later.
+  loop_detect: "moderate",
 });
 
 export const CHECKS = Object.freeze({
@@ -68,6 +72,7 @@ export const CHECKS = Object.freeze({
   // with an amplifier above its own value is advice, because the antenna decides and the check cannot see it.
   tx_power: { above: "fault", amplified: "advice" },
   flood_advert_interval: { differs: "advice", outside: "fault" },
+  loop_detect: { differs: "advice" },
   // A lou build with remote control on and no owner key: nobody can use it.
   remote_control: { no_key: "advice" },
 });
