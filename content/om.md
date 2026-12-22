@@ -33,7 +33,7 @@ Sidan sköts av The Louie ([the-louie](https://github.com/the-louie) på GitHub)
 
 - **Fel eller förslag på sidan:** skapa ett ärende på
   [GitHub](https://github.com/the-louie/meshcoresverige/issues).
-- **Frågor om MeshCore i hela Sverige:** [Sweden Mesh Discord](https://discord.gg/gchSzHkPGG).
+- **Frågor om MeshCore i hela Sverige:** [Sweden Mesh Discord](https://discord.gg/RkfWGgFHG8).
 
 ## Vem har bidragit
 

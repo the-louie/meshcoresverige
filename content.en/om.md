@@ -34,7 +34,7 @@ The site is run by The Louie ([the-louie](https://github.com/the-louie) on GitHu
 
 - **Errors or suggestions for the site:** open an issue on
   [GitHub](https://github.com/the-louie/meshcoresverige/issues).
-- **Questions about MeshCore across Sweden:** [Sweden Mesh Discord](https://discord.gg/gchSzHkPGG).
+- **Questions about MeshCore across Sweden:** [Sweden Mesh Discord](https://discord.gg/RkfWGgFHG8).
 
 ## Who has contributed {#vem-har-bidragit}
 

@@ -15,7 +15,7 @@ Närke is not its own region on meshcoresverige.se today. Närke is in Örebro C
 {{< lan-area "18" >}}
 
 Today the regions follow the counties. An area like Närke can get its own subregion within the county if the people
-building the mesh there want one: contact louie on [Sweden Mesh Discord](https://discord.gg/gchSzHkPGG) and we'll talk about it.
+building the mesh there want one: contact louie on [Sweden Mesh Discord](https://discord.gg/RkfWGgFHG8) and we'll talk about it.
 
 Read more about how the regions work in [Regions](/guider/regioner/), or start with
 [Get started with MeshCore](/kom-igang/).

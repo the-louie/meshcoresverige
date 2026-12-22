@@ -16,7 +16,7 @@ Närke är inte en egen region på meshcoresverige.se i dag. Närke ligger i Ör
 {{< lan-area "18" >}}
 
 Regionerna följer länen i dag. Ett område som Närke kan få en egen underregion till länet om de som
-bygger nätet där vill det: kontakta louie på [Sweden Mesh Discord](https://discord.gg/gchSzHkPGG) så pratar vi om det.
+bygger nätet där vill det: kontakta louie på [Sweden Mesh Discord](https://discord.gg/RkfWGgFHG8) så pratar vi om det.
 
 Läs mer om hur regionerna fungerar i [Regioner](/guider/regioner/), eller börja med
 [Kom igång med MeshCore](/kom-igang/).
