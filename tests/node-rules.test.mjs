@@ -98,6 +98,12 @@ test("receive gain: on, off on the Station G2 and G3, the other value advice (CO
   assert.deepEqual(r.checks.rx_gain, { differs: "advice" });
 });
 
+test("owner contact text: empty is advice, no national value (CONTENT-SV-37)", () => {
+  const r = build();
+  assert.deepEqual(r.checks.owner_info, { empty: "advice" });
+  assert.equal(r.national.owner_info, undefined);
+});
+
 test("the config check's additions: TX power, the advert interval and remote control (CFG-1)", () => {
   const r = build();
   assert.equal(r.national.tx_power_max, 22);

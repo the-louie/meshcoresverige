@@ -31,7 +31,8 @@
    "flood_advert_interval": { "differs": "advice", "outside": "fault" },
    "loop_detect": { "differs": "advice" },
    "rx_gain": { "differs": "advice" },
-   "remote_control": { "no_key": "advice" }
+   "remote_control": { "no_key": "advice" },
+   "owner_info": { "empty": "advice" }
   },
   "never_checked": ["passwords", "key", "position", "wifi", "broker"],
   "counties": {
@@ -42,7 +43,7 @@
  "cases": [
   {
    "name": "a repeater that follows every guideline",
-   "settings": { "radio": { "freq": 869.618, "bw": 62.5, "sf": 8, "cr": 8 }, "pathHashMode": 2, "defaultRegion": "se", "floodMaxUnscoped": 16, "homeRegion": "se-jkp", "allowedRegions": ["*", "eu", "europe", "se", "se-jkp"], "name": "SE-JKP-Torpa", "observerIata": "JKG", "txPower": 22, "board": "Heltec V3", "floodAdvertInterval": 47, "loopDetect": "moderate", "rxGain": "on", "remoteControl": { "on": true, "key": true } },
+   "settings": { "radio": { "freq": 869.618, "bw": 62.5, "sf": 8, "cr": 8 }, "pathHashMode": 2, "defaultRegion": "se", "floodMaxUnscoped": 16, "homeRegion": "se-jkp", "allowedRegions": ["*", "eu", "europe", "se", "se-jkp"], "name": "SE-JKP-Torpa", "observerIata": "JKG", "txPower": 22, "board": "Heltec V3", "floodAdvertInterval": 47, "loopDetect": "moderate", "rxGain": "on", "remoteControl": { "on": true, "key": true }, "ownerInfo": "Discord: torpa" },
    "findings": [
     { "setting": "home_region", "expected": "se-jkp" },
     { "setting": "regions", "expected": "* eu europe se se-jkp" },
@@ -56,7 +57,8 @@
     { "setting": "flood_advert_interval", "fix": ["set flood.advert.interval 47"], "expected": "47" },
     { "setting": "loop_detect", "fix": ["set loop.detect moderate"], "expected": "moderate" },
     { "setting": "rx_gain", "fix": ["set radio.rxgain on"], "expected": "on" },
-    { "setting": "remote_control" }
+    { "setting": "remote_control" },
+    { "setting": "owner_info" }
    ]
   },
   {
@@ -231,6 +233,21 @@
    "name": "remote control off with no key is fine",
    "settings": { "remoteControl": { "on": false, "key": false } },
    "findings": [ { "setting": "remote_control" } ]
+  },
+  {
+   "name": "no owner contact text: advice, no fix",
+   "settings": { "ownerInfo": "" },
+   "findings": [ { "setting": "owner_info", "weight": "advice" } ]
+  },
+  {
+   "name": "only spaces in the owner contact text counts as empty",
+   "settings": { "ownerInfo": "   " },
+   "findings": [ { "setting": "owner_info", "weight": "advice" } ]
+  },
+  {
+   "name": "an owner contact text of any kind is fine",
+   "settings": { "ownerInfo": "repeater@example.se|Discord: torpa" },
+   "findings": [ { "setting": "owner_info" } ]
   },
   {
    "name": "nothing read, nothing judged",
