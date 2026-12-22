@@ -89,6 +89,9 @@ export const CHECKS = Object.freeze({
   mqtt_slots: { outside: "advice" },
   // A lou build with remote control on and no owner key: nobody can use it.
   remote_control: { no_key: "advice" },
+  // CONTENT-SV-37 (operator 2026-12-22, "as a warning if empty in konfigkollen"): no `set owner.info` text is advice.
+  // Free text the owner chooses, so the check shows it and never writes one.
+  owner_info: { empty: "advice" },
 });
 
 export const NEVER_CHECKED = Object.freeze(["passwords", "key", "position", "wifi", "broker"]);
