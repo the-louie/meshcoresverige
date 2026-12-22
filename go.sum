@@ -244,3 +244,5 @@ github.com/sweden-mesh/meshcore-regional-template v0.101.0 h1:vHGfRNHu25qiPBVSc6
 github.com/sweden-mesh/meshcore-regional-template v0.101.0/go.mod h1:XxselOgHbwYDjib4oVPNeQpPh8zaxOTmQ38VG+ITNy0=
 github.com/sweden-mesh/meshcore-regional-template v0.102.0 h1:Q/qJCrsEpCSgymJFsHwTjhMcnPurjYoLduhJcINFltE=
 github.com/sweden-mesh/meshcore-regional-template v0.102.0/go.mod h1:XxselOgHbwYDjib4oVPNeQpPh8zaxOTmQ38VG+ITNy0=
+github.com/sweden-mesh/meshcore-regional-template v0.102.1 h1:xUK0F5SLnlcx5qREfdWl30SLlOJq3jVo1PRa43dNrbQ=
+github.com/sweden-mesh/meshcore-regional-template v0.102.1/go.mod h1:XxselOgHbwYDjib4oVPNeQpPh8zaxOTmQ38VG+ITNy0=
