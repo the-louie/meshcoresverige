@@ -8,11 +8,13 @@
 # it changes when a county gains or loses its own site.
 # No connect-src (and no default-src): fetches go to any origin. The config check (template v0.93.0) asks
 # https://beacon.meshcoresverige.se from the browser; a connect-src added later must list it, with the maps' hosts.
+# bluetooth=(self): Konfigkollen and the companion quick setup connect with Web Bluetooth. With bluetooth=() Chrome
+# answers getAvailability() false for every visitor and refuses requestDevice (CFG-34, found 2026-12-23).
 # HSTS raised step by step: 300, 86400 (2026-11-16), then 31536000.
 /*
   Content-Security-Policy: object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'sha256-JY+HQEUVCvAfSDIkt62Af7zLBs3AvpUTZSQsgf1sC5o=' 'sha256-Bz4tbSC0Qx7TecDe5l3kPocZ9d7B5MTLWvJ9tsRydeM=' 'sha256-NUYcyFdW6ezezIqIEsy+eubHcgF/bj6vf0GUYLsRLp8=' 'sha256-DSwjoUOof6idJqQ1AocwIA+7jBFvYEVS0Hy/1ZK+Lf4=' 'wasm-unsafe-eval' 'report-sample'; worker-src 'self' blob:
   X-Frame-Options: DENY
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), bluetooth=(), payment=(), serial=(self)
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), bluetooth=(self), payment=(), serial=(self)
   Strict-Transport-Security: max-age=86400
 
 /js/*

@@ -154,6 +154,16 @@
    "findings": [ { "setting": "home_region", "expected": "se-jkp" }, { "setting": "observer_iata", "weight": "fault", "expected": "JKG" } ]
   },
   {
+   "name": "an Observer build with no map code: mqtt.iata read as \"\", a fault (CFG-47)",
+   "settings": { "homeRegion": "se-jkp", "observerIata": "" },
+   "findings": [ { "setting": "home_region", "expected": "se-jkp" }, { "setting": "observer_iata", "weight": "fault", "expected": "JKG" } ]
+  },
+  {
+   "name": "a core build has no mqtt.iata: the key is absent, the map code not judged (CFG-47)",
+   "settings": { "homeRegion": "se-jkp" },
+   "findings": [ { "setting": "home_region", "expected": "se-jkp" } ]
+  },
+  {
    "name": "another radio is a fault with no fix",
    "settings": { "radio": { "freq": 869.525, "bw": 250, "sf": 11, "cr": 5 } },
    "findings": [ { "setting": "radio", "weight": "fault" } ]
