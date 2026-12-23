@@ -51,7 +51,7 @@
    "findings": [
     { "setting": "home_region", "expected": "se-jkp" },
     { "setting": "regions", "expected": "* eu europe se se-jkp" },
-    { "setting": "path_hash_mode", "fix": ["set path.hash.mode 2"], "restart": true },
+    { "setting": "path_hash_mode", "fix": ["set path.hash.mode 2"] },
     { "setting": "default_region", "fix": ["region default se", "region save"] },
     { "setting": "flood_max_unscoped", "fix": ["set flood.max.unscoped 16"] },
     { "setting": "name", "fix": ["set name SE-JKP-Torpa"], "expected": "SE-JKP-<place>" },
@@ -113,12 +113,12 @@
   {
    "name": "path hash mode 0 is a fault, 1 advice",
    "settings": { "pathHashMode": 0 },
-   "findings": [ { "setting": "path_hash_mode", "weight": "fault", "fix": ["set path.hash.mode 2"], "restart": true } ]
+   "findings": [ { "setting": "path_hash_mode", "weight": "fault", "fix": ["set path.hash.mode 2"] } ]
   },
   {
    "name": "path hash mode 1",
    "settings": { "pathHashMode": 1 },
-   "findings": [ { "setting": "path_hash_mode", "weight": "advice", "fix": ["set path.hash.mode 2"], "restart": true } ]
+   "findings": [ { "setting": "path_hash_mode", "weight": "advice", "fix": ["set path.hash.mode 2"] } ]
   },
   {
    "name": "no default region, and the county's as default, are advice; so are other hop limits",
