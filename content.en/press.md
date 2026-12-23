@@ -1,11 +1,16 @@
 ---
 title: "MeshCore in the media"
-description: "Reports on MeshCore and community radio networks in Sweden: TV4, local papers in Västerbotten, radio clubs and Swedish Radio, with dates and links."
+description: "Reports on MeshCore and community radio networks in Sweden: TV4, local papers in Västerbotten and Småland, radio clubs and Swedish Radio, with dates and links."
 url: /en/press/
 lead: false
 date: 2026-11-18
-lastmod: 2026-11-18
+lastmod: 2026-12-24
 press:
+  - type: NewsArticle
+    name: "De bygger eget radionät: ”Om krisen kommer är vi sårbara”"
+    url: "https://www.vetlandaposten.se/vetlanda/de-bygger-eget-radionat-om-krisen-kommer-ar-vi-sarbara/"
+    date: "2026-12-20"
+    publisher: "Vetlanda-Posten"
   - type: VideoObject
     name: "Frivilliga bygger reservnät när mobilen tystnar"
     url: "https://www.tv4play.se/klipp/459c0c5c155a513683ba/video-frivilliga-bygger-reservnat-nar-mobilen-tystnar"
@@ -47,6 +52,7 @@ This is how Swedish media have covered MeshCore. The links go to the originals.
 
 | Date | Outlet | Headline |
 | --- | --- | --- |
+| December 20, 2026 | Vetlanda-Posten (paywall) | [De bygger eget radionät: ”Om krisen kommer är vi sårbara”](https://www.vetlandaposten.se/vetlanda/de-bygger-eget-radionat-om-krisen-kommer-ar-vi-sarbara/) |
 | November 13, 2026 | TV4 | [Bygger eget radionät: ”Nästa steg i den digitala preppingen”](https://www.tv4.se/artikel/5Frw4pRToGwrcn8m6vdOaU/bygger-eget-radionaet-naesta-steg-i-den-digitala-preppingen) |
 | November 10, 2026 | TV4 Play (video) | [Frivilliga bygger reservnät när mobilen tystnar](https://www.tv4play.se/klipp/459c0c5c155a513683ba/video-frivilliga-bygger-reservnat-nar-mobilen-tystnar) |
 | September 25, 2026 | Västerbottningen (paywall) | [Frivilliga bygger oberoende kommunikationsnät i länet](https://www.vasterbottningen.se/2026-09-25/frivilliga-bygger-oberoende-kommunikationsnat-i-lanet-8af19) |
@@ -54,6 +60,10 @@ This is how Swedish media have covered MeshCore. The links go to the originals.
 | September 5, 2026 | Ölands Radioamatörer, SK7RN (video on YouTube) | [MeshCore 2026-09-05](https://www.youtube.com/watch?v=lZrpW7hnIJ0) |
 
 ## What they cover {#vad-de-handlar-om}
+
+Vetlanda-Posten's article
+: About a couple in Korsberga, the first in Vetlanda municipality to build a radio network of their own, for
+  communication when the mobile network and internet are down. They want more people to join.
 
 TV4's article
 : About community radio networks being built in northern Sweden as part of digital preparedness, and how they work.
