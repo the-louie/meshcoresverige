@@ -57,6 +57,9 @@ export const NATIONAL = Object.freeze({
   // content/guider/etikett.md and repeater.md: every 47 hours is the default and the recommendation; 3-168 accepted.
   flood_advert_interval: 47,
   flood_advert_interval_range: [3, 168],
+  // content/guider/repeater.md (CFG-42): the local zero-hop advert off, `set advert.interval 0`, the firmware's documented
+  // default (a new install starts at 2 minutes, which the first saved setting turns off).
+  advert_interval: 0,
   // content/guider/repeater.md (CONTENT-SV-36): `set loop.detect moderate`, a judgement between strict (drops real
   // 1-byte paths that share an id) and minimal (lets a 1-byte loop run four times). Firmware 1.14 and later.
   loop_detect: "moderate",
@@ -83,6 +86,7 @@ export const CHECKS = Object.freeze({
   // with an amplifier above its own value is advice, because the antenna decides and the check cannot see it.
   tx_power: { above: "fault", amplified: "advice" },
   flood_advert_interval: { differs: "advice", outside: "fault" },
+  advert_interval: { differs: "advice" },
   loop_detect: { differs: "advice" },
   rx_gain: { differs: "advice" },
   // CONTENT-SV-39: an Observer slot on an outside service is the owner's choice, so advice, never mended.
