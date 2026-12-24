@@ -67,6 +67,8 @@ export const NATIONAL = Object.freeze({
   // 1.14.1 left off after an upgrade without erase. Off on the Station G2 and G3: their build sets SX126X_RX_BOOSTED_GAIN=0.
   rx_gain: "on",
   rx_gain_off_boards: ["Station G2", "Station G3"],
+  // CFG-51 (operator 2026-12-24): a repeater's clock may be this many minutes wrong before the check says so.
+  clock_slack_minutes: 10,
 });
 
 // CONTENT-SV-39: the command plane's preset in lou builds (MqttControlLogic.h MQTTCTRL_PLANE_PRESET); the map's comes
@@ -96,6 +98,8 @@ export const CHECKS = Object.freeze({
   // CONTENT-SV-37 (operator 2026-12-22, "as a warning if empty in konfigkollen"): no `set owner.info` text is advice.
   // Free text the owner chooses, so the check shows it and never writes one.
   owner_info: { empty: "advice" },
+  // CFG-51: the adverts carry the repeater's own clock; 11 % of the repeaters seen stood 28 hours or more ahead.
+  clock: { behind: "fault", ahead: "fault" },
 });
 
 export const NEVER_CHECKED = Object.freeze(["passwords", "key", "position", "wifi", "broker"]);
