@@ -13,9 +13,9 @@ test("new: first heard within 7 days, newest first; older or unknown dates are n
 
 test("re-keyed: the same name as an older key is not new; a different name is (B-362)", () => {
   const first = { old: now - 30 * DAY, fresh: now - DAY, other: now - DAY };
-  const old = node("old", { name: "SE-JKG-Söder ", lat: 57.7, lastSeen: now - 3 * DAY });
-  const fresh = node("fresh", { name: "se-jkg-söder", lat: 57.9 });
-  const other = node("other", { name: "SE-JKG-Söder-2", lat: 58.1 });
+  const old = node("old", { name: "SE-JKG-Näset ", lat: 57.7, lastSeen: now - 3 * DAY });
+  const fresh = node("fresh", { name: "se-jkg-näset", lat: 57.9 });
+  const other = node("other", { name: "SE-JKG-Näset-2", lat: 58.1 });
   assert.deepEqual(selectNew([fresh, other], first, [old, fresh, other], now).map((n) => n.publicKey), ["other"]);
 });
 
