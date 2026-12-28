@@ -53,6 +53,11 @@ enableRobotsTXT = true
   script = "/p/s.js"
   api = "/p/event"
 
+[params.errorReports]
+  on = true                 # errors in the site's scripts go to Sentry, never what a visitor typed (operator 2026-12-28);
+                             # the privacy page says so as long as this is on. The DSN is public by design.
+  dsn = "https://821a349e59129584a97e2d958b276748@o1107041.ingest.us.sentry.io/4512678893584384"
+
 [[params.chats]]
   name = "Sweden Mesh Discord"
   url = "https://discord.gg/RkfWGgFHG8"
