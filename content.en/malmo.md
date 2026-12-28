@@ -7,7 +7,7 @@ area: "12"
 areaName: "Malmö"
 lead: false
 date: 2026-11-18
-lastmod: 2026-11-18
+lastmod: 2026-12-28
 ---
 
 Malmö is not its own region on meshcoresverige.se today. Malmö is in Skåne County, where the county's values apply:
@@ -17,5 +17,5 @@ Malmö is not its own region on meshcoresverige.se today. Malmö is in Skåne Co
 Today the regions follow the counties. An area like Malmö can get its own subregion within the county if the people
 building the mesh there want one: contact louie on [Sweden Mesh Discord](https://discord.gg/RkfWGgFHG8) and we'll talk about it.
 
-Read more about how the regions work in [Regions](/guider/regioner/), or start with
+Read more about how the regions work in [MeshCore regions](/guider/regioner/), or start with
 [Get started with MeshCore](/kom-igang/).
