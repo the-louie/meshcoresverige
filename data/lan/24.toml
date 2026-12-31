@@ -12,3 +12,4 @@ community = { name = "MeshAC", url = "https://www.meshac.se/" }   # the county's
 [[groups]]
   name = "MeshAC"
   url  = "https://www.meshac.se/"
+  discord = "https://discord.gg/B7ydCsUcba"   # the group's own server, on its site 2026-12-31

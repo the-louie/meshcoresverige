@@ -21,6 +21,7 @@ naming  = { format = "SE-GOT-<Beskrivning>", format_en = "SE-GOT-<Description>",
   name = "MeshCore Östra Skaraborg"
   short = "MÖsS"   # the button's text on the county's front page (operator 2026-11-25)
   url  = "https://meshcoreskaraborg.se/"
+  discord = "https://discord.gg/jUVMpFuzkx"   # the group's own server, on its site 2026-12-31
 
 # A second community site for the county, beside `community` in the Sverige view's Gemenskap column (operator 2026-11-23).
 [[communities]]

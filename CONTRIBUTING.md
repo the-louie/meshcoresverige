@@ -47,6 +47,7 @@ Listor, en per post:
   name = "Gruppens namn"
   url  = "https://…"
   short = "Kort"      # valfritt: knappens text på länets förstasida, när namnet är långt
+  discord = "https://discord.gg/…"   # valfritt: gruppens egen Discord-server, med en inbjudan som inte går ut
 
 [[regions_extra]]     # en lokal region som en grupp lägger till utöver länets, som en kommunregion
   scope  = "se0880"

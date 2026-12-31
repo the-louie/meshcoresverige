@@ -26,6 +26,7 @@ export function checkCounty(file, c) {
   for (const r of c.regions_extra || []) if (!/^se[0-9a-z-]+$/.test(r.scope || "") || (r.source && !/^https:\/\//.test(r.source))) errs.push(`${file}: a regions_extra entry needs a scope like se0880 and an https source`);
   if (c.center && c.center.length !== 2) errs.push(`${file}: center is [lat, lon]`);
   for (const g of c.groups || []) if (!g.name || !/^https:\/\//.test(g.url || "")) errs.push(`${file}: a group needs a name and an https url`);
+  for (const g of c.groups || []) if (g.discord !== undefined && !/^https:\/\/discord\.gg\/[A-Za-z0-9-]+$/.test(g.discord)) errs.push(`${file}: discord must be an invite, https://discord.gg/…`);
   for (const ch of c.channels || []) if (!/^#[a-z0-9-]+$/.test(ch.name || "")) errs.push(`${file}: channel "${ch.name}" must be #lower-case`);
   for (const w of c.wanted || []) if (!w.name || !(w.lat > 55 && w.lat < 69.1 && w.lon > 10.9 && w.lon < 24.2)) errs.push(`${file}: wanted place "${w.name}" needs a name and a position in Sweden`);
   return errs;
@@ -63,5 +64,7 @@ test("the checks refuse what they should", () => {
   assert.match(checkCounty("11.toml", { scb: "11", slug: "x", short: "K", checked: "2026-11-16" }).join(), /no county has SCB code 11/);
   assert.match(checkCounty("08.toml", { scb: "08", slug: "Kalmar län", short: "K", checked: "2026-11-16" }).join(), /lower-case/);
   assert.match(checkCounty("08.toml", { scb: "08", slug: "kalmar", short: "K", checked: "2026-11-16", site: "http://x" }).join(), /https/);
+  for (const discord of ["", "http://discord.gg/x", "https://example.org/discord", "https://discord.gg/"])
+    assert.match(checkCounty("08.toml", { scb: "08", slug: "kalmar", short: "K", checked: "2026-11-16", groups: [{ name: "G", url: "https://g.example/", discord }] }).join(), /must be an invite/);
   assert.match(checkCounty("08.toml", { scb: "08", slug: "kalmar", short: "K", checked: "2026-11-16", wanted: [{ name: "x", lat: 40, lon: 10 }] }).join(), /position in Sweden/);
 });
