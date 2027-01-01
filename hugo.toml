@@ -58,6 +58,12 @@ enableRobotsTXT = true
                              # the privacy page says so as long as this is on. The DSN is public by design.
   dsn = "https://821a349e59129584a97e2d958b276748@o1107041.ingest.us.sentry.io/4512678893584384"
 
+# A one-page poster to print, linked from the beginner pages, Bli nodvärd and the page for site owners. Free to use,
+# says its author; the wording is corrected by us (CONTENT-SV-52).
+[params.infoblad]
+  url = "/infoblad/meshcore-infoblad.pdf"
+  by = "SH1ZLA"
+
 [[params.chats]]
   name = "Sweden Mesh Discord"
   url = "https://discord.gg/RkfWGgFHG8"
